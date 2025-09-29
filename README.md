@@ -7,16 +7,35 @@ The goal was to transform raw client interaction logs into actionable insights, 
 
 Using Python (Pandas) for preprocessing, and Excel (Power Query, Power Pivot, DAX) for modeling and dashboarding, the project demonstrates an end-to-end analytics workflow — from raw data to business-ready insights.
 
+Finally, analysis provides a comprehensive picture of **what worked, who responded, when success was highest, and how the bank should optimize its future marketing campaigns**.
+
 # Executive Summary
+
+Between **2008–2010**, the bank contacted **45,211 clients** and achieved **5,289 subscriptions** (conversion rate **11.7%**).  
+
+The analysis reveals:  
+- **Targeting improved over time** — while campaign reach dropped after 2008, conversion steadily increased, showing better focus.  
+- **Call duration was the strongest success factor** — average calls with subscribed clients were more than double in length.  
+- **Timing mattered** — March, September, and December had peak performance.  
+- **Customer familiarity helped** — clients contacted before were up to **3× more likely** to subscribe.  
+- **Certain groups outperformed** — students, retired clients, and those with tertiary education were significantly more responsive.  
+- **Financial traits played a role** — higher balances and no outstanding loans correlated with success.  
 
 # Key Questions
 
+- How did campaign performance evolve across years?  
+- Which factors most influenced customer subscription?  
+- Who were the most responsive customer segments?  
+- When (months/days) were campaigns most effective?  
+- What financial traits differentiated subscribed clients?
+
 # Tools and Technologies
 
-- **Python (Pandas):** date reconstruction, feature engineering.
-- **Excel Power Query:** data import, type casting, additional cleaning.
-- **Excel Power Pivot:** data modeling, relationships, dimensional modeling.
-- **DAX:** KPIs and advanced measures.
+- **Python (Pandas + Jupyter):** full date reconstruction, feature engineering.  
+- **Excel Power Query:** data import, cleaning, type casting.  
+- **Excel Power Pivot:** relational data modeling, dimensional analysis.  
+- **Excel Pivot Tables:** extended use for multi-angle customer segmentation.  
+- **DAX:** measures and KPIs.  
 - **Excel Dashboarding:** professional visualization design.
 
 # Roadmap
@@ -28,21 +47,14 @@ Using Python (Pandas) for preprocessing, and Excel (Power Query, Power Pivot, DA
 
 ## 2. Data Model
 
-    2.1. Power Pivot (Excel): relational model
-    2.2. DAX (Excel): essential calculations
+    2.1. Power Pivot: relational model
+    2.2. DAX: essential calculations
 
-## 3. Data Analysis
-
-    3.1. Conditions of the Campaign (contact method, time etc)
-    3.2. Previous Experience with customers
-    3.3. Customers Analysis
-    3.4. Key Campaign Performance Metrics
-
-## 4. Dashboard
+## 3. Data Analysis & Dashboard
 
 The **Bank Marketing Campaign Dashboard** was designed to provide both high-level KPIs and actionable insights for campaign optimization.  
 
-### 4.1 KPI Section
+### 3.1 KPI Section
 
 - **Total Customers Contacted** – overall campaign reach.  
 - **Total Subscriptions** – number of successful deposits.  
@@ -50,20 +62,17 @@ The **Bank Marketing Campaign Dashboard** was designed to provide both high-leve
 
 These headline KPIs give a quick snapshot of campaign performance.
 
----
-
-### 4.2 Channel Effectiveness
+### 3.2 Channel Effectiveness
 
 Analysis of how customers were contacted and the quality of those interactions:
 
 - **Contact Method** (cellular vs telephone): success rates by channel.  
 - **Previous Outcome** (unknown, success, failure): impact of prior campaigns.  
 - **Campaign Intensity** (`campaign` variable): number of contacts per customer and how persistence influences results.  
-- **Call Duration** (`duration` variable): relationship between length of last call and probability of subscription.  
+- **Call Duration** (`duration` variable): relationship between length of last call and probability of subscription.
+- **Timing Insights** (`ContactDate (Month)` attribute): overall conversion trend across months, showing seasonal or strategic timing effects.
 
----
-
-### 4.3 Customer Insights
+### 3.3 Customer Insights
 
 Exploration of customer segments to identify groups most likely to subscribe:
 
@@ -71,19 +80,7 @@ Exploration of customer segments to identify groups most likely to subscribe:
 - **Marital Status**: differences between single, married, and divorced customers.  
 - **Financial Profile**: average yearly balance of customers, highlighting whether wealthier clients are more inclined to subscribe.  
 
----
-
-### 4.4 Timing Insights
-
-Investigation of the temporal aspects of campaign success:
-
-- **Weekday Performance**: conversion rates by day of week to find the best days for outreach.  
-- **Trend over Campaign Timeline** (`ContactDate`): overall conversion trend across months and years, showing seasonal or strategic timing effects.  
-
----
-
-📊 Together, these views provide a comprehensive picture of **what worked, who responded, when success was highest, and how the bank should optimize its future marketing campaigns**.
-
+## Business Recommendations
 
 # 1. Data cleaning Pipeline
 
@@ -96,27 +93,31 @@ It was discovered that entries in dataset are in order, it means knowing `day`, 
 
 As the result, dataset acquired **two new columns** (`ContactDate` and `Weekday`) and nothing else were touched, cleaned or transformed intentionally: to leave those tasks purely to **Power Query**. Even final dataset was exported as **.csv**.
 
-[`Pandas full dates extraction`](python/bank_marketing_clean.ipynb)
+[Notebook: `Pandas full dates extraction`](python/bank_marketing_clean.ipynb)
 
 ## 1.2. Power Query (Excel): data transform and cleaning
 
 - Data types were cleaned;
 - "yes", "no" categoric values were replaced with '1' and '0';
-- `ContactedBefore` column was created under simple condition if pdays <> -1 or not:
+- Added `ContactedBefore` column:
 
 ```m
 if Value.Is([pdays], type number) and [pdays] <> -1 then 1 else 0
 ```
 
-- Dimension relations were added to build Data Model: `dim_job`, `dim_marital`, `dim_education`, `dim_contact` and `dim_poutcome`.
-- Everything was loaded into model.
+- Dimension relations were added to build Data Model: 
+    - `dim_job`
+    - `dim_marital` 
+    - `dim_education` 
+    - `dim_contact`
+    - `dim_poutcome`
 
 # 2. Data Model
 
-    2.1. Power Pivot (Excel): relational model
-    2.2. DAX (Excel): essential calculations
+    2.1. Power Pivot: relational model
+    2.2. DAX: essential calculations
 
-## 2.1. Power Pivot (Excel): relational model
+## 2.1. Power Pivot: relational model
 
 Built Data Model, where `fact_bank` as a **Fact Table**, and **Dimension** Tables have **Relationships**:
 - `fact_bank`[job] --> `dim_job[job]`
@@ -125,7 +126,7 @@ Built Data Model, where `fact_bank` as a **Fact Table**, and **Dimension** Table
 - `fact_bank`[contact] --> `dim_contact[contact]`
 - `fact_bank`[poutcome] --> `dim_poutcome[poutcome]`
 
-## 2.2. DAX (Excel): essential calculations
+## 2.2. DAX: essential measures
 
 Three DAX Measures were added to simplify work with Pivot Tables:
 
