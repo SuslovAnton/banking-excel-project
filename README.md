@@ -123,11 +123,11 @@ Conversion_Rate = DIVIDE([Subscribed_Customers], [Campaign_Reach])
 
 # 3. Data Analysis & Dashboard
 
-- **Campaign Evolution.** 
-- **Success Drivers.** 
-- **Client Insights.**
+- **Campaign Evolution** 
+- **Success Drivers** 
+- **Client Insights**
 
-## 3.1 Campaign Evolution.
+## Campaign Evolution.
 
 Contains three components: **Essential KPI metrics**, **KPI Trends over campaign**, and **Previous Campaign Outcomes effect**.
 **Essential KPI metrics:**
@@ -144,6 +144,38 @@ In general, "Campaign Evolution" section of Dashboard looks like this:
 
 ![Campaign Evolution](/Dashboard/01_Campaign_Evolution.png)
 
+## Success Drivers
 
+**Top 3 success drivers** in campaign were:
+- **Average Call Duration.** Longest calls strongly correlated with subscriptions: 537 vs 221 seconds! Even if this could be considered more as a sign of a successful call rather than it's driver, yet unsuccessful calls had average duration of 212-222 seconds over 3 years, would be safe to say that breaking out of this time should be a goal for caller to significantly raise chances.
+- **Timing (Month)** – `March`, `September`, and `December` were peak months. Where Summer months demonstrated the weakest results. Data was analyzed by different filters: job, education, loans, age etc, and the picture is pretty much the same what confirms results.
+- **Number of Previous Contacts.** To analyze this factor properly, range of values was binned logically and statistically (to provide secure and useful results). Repeat contacts significantly improved outcomes. As was stated earlier, clients who didn't participated in previous campaign (`0` previous calls) subscribed to a term credit (what was the campaign about) significantly less often: 2-3 times lower rate. Regarding others, more previous contacts guarantied higher chances for success: from 21% for 1 previous contact, all the way up to 29.3% for 6-10 contacts. Also, after 10 contacts we see noticeable decreasing in Conversation Rate: 29.3% to 18.4%, it's a drop.
 
+And, the whole section of success drivers looks like this:
+
+![Success Drivers](/Dashboard/02_Success_Drivers.png)
+
+## Client Insights
+
+Two groups of attributes were studied there: **Social-demographic attributes** (`job`, `age`, `education` and `marital`) and **Financial attributes** (`average yearly balance`, if client had `default credit`, `housing loan` or `personal loan` at time of call). 
+
+The main outcome for **social-demographic** frame was a targeting directions for higher campaigns efficiency: `students` and `retired` were absolute champions by subscription rates, `services`, `housemaid`, `entrepreneur` and `blue-collar` otherwise were the least active groups.
+
+`age` cemented groups by `job`, showing the strongest Conversion Rates for **young (18-25 years)** and **elder (60+ years)** clients. Range of values for `age` was 18-95 years, grouping by logical and statistical reasons was made by adding addition column in Power Query: `Age_Group`.
+
+Study of the distribution clients by `education` showed correlation between higher education and higher Conversion Rates.
+
+Among different marital statuses `single` clients were leading: **15%** against 12% for `divorced` and 10% for `married`.
+
+In general, the main groups should be **students** and **retired** clients.
+
+Analysis of **Financial** profiles showed clients who subscribed had higher `average early balance` than those who didn't: €1,804 vs €1,304 (almost 40% difference!). Yet the difference wasn't that much in 2010: just **4%**, statistically insignificant.
+
+`default credit`, `housing loan`, `personal loan` - the less obligations client had - the higher chances they would subscribe for a term deposit. With the most difference is for `housing loan`: 16.70% (no loan) vs 7.70% (had a loan) Conversion Rates.
+
+There's a whole **Client Insights** section from Dashboard:
+
+![Client Insights](/Dashboard/03_Client_Insights.png)
+
+# Business Recommendations
 
