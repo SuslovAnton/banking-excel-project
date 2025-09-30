@@ -42,30 +42,30 @@ The analysis reveals:
 
 ## 1. Data cleaning Pipeline
 
-    1.1. **Pandas (Python):** full dates recovery
-    1.2. **Power Query (Excel):** data transform and cleaning
+- **Pandas (Python):** full dates recovery
+- **Power Query (Excel):** data transform and cleaning
 
 ## 2. Data Model
 
-    2.1. **Power Pivot:** relational model
-    2.2. **DAX:** essential calculations
+- **Power Pivot:** relational model
+- **DAX:** essential calculations
 
 ## 3. Data Analysis & Dashboard
 
 The **Bank Marketing Campaign Dashboard** provides both high-level KPIs and deep-dive insights into effectiveness.  
 
-    3.1 Campaign Evolution. These headline KPIs give a quick snapshot of campaign performance.
-    3.2 Success Drivers. Analysis of Top 3 factors associated with high COnversion Rate.
-    3.3 Client Insights. Exploration of clients segments to identify groups most likely to subscribe.
+- **Campaign Evolution.** These headline KPIs give a quick snapshot of campaign performance.
+- **Success Drivers.** Analysis of Top 3 factors associated with high COnversion Rate.
+- **Client Insights.** Exploration of clients segments to identify groups most likely to subscribe.
 
 ## Business Recommendations
 
 # 1. Data cleaning Pipeline
 
-    1.1. Pandas (Python): full dates recovery
-    1.2. Power Query (Excel): data transform and cleaning
+- **Pandas (Python):** full dates recovery
+- **Power Query (Excel):** data transform and cleaning
 
-## 1.1. Pandas (Python): full dates recovery
+## Pandas (Python): full dates recovery
 
 It was discovered that entries in dataset are in order, it means knowing `day`, `month` and the fact campaign has started in 2008 (from the description) it's possible to extract **full dates**. What is **extremely helpful** in analysis.
 
@@ -73,10 +73,10 @@ As the result, dataset acquired **two new columns** (`ContactDate` and `Weekday`
 
 [Notebook: `Pandas full dates extraction`](python/bank_marketing_clean.ipynb)
 
-## 1.2. Power Query (Excel): data transform and cleaning
+## Power Query (Excel): data transform and cleaning
 
 - Data types were cleaned;
-- "yes", "no" categoric values were replaced with '1' and '0';
+- `yes`, `no` categoric values were replaced with `1` and `0`;
 - Added `ContactedBefore` column:
 
 ```m
@@ -93,10 +93,10 @@ if Value.Is([pdays], type number) and [pdays] <> -1 then 1 else 0
 
 # 2. Data Model
 
-    2.1. Power Pivot: relational model
-    2.2. DAX: essential calculations
+- **Power Pivot:** relational model
+- **DAX:** essential calculations
 
-## 2.1. Power Pivot: relational model
+## Power Pivot: relational model
 
 Built Data Model, where `fact_bank` as a **Fact Table**, and **Dimension** Tables have **Relationships**:
 - `fact_bank`[job] --> `dim_job[job]`
@@ -105,7 +105,7 @@ Built Data Model, where `fact_bank` as a **Fact Table**, and **Dimension** Table
 - `fact_bank`[contact] --> `dim_contact[contact]`
 - `fact_bank`[poutcome] --> `dim_poutcome[poutcome]`
 
-## 2.2. DAX: essential measures
+## DAX: essential measures
 
 DAX Measures were added to simplify work with Pivot Tables. Essential measures:
 
@@ -121,16 +121,29 @@ Subscribed_Customers = CALCULATE(
 Conversion_Rate = DIVIDE([Subscribed_Customers], [Campaign_Reach])
 ```
 
-
-
 # 3. Data Analysis & Dashboard
 
-    3.1 Campaign Evolution. 
-    3.2 Success Drivers. 
-    3.3 Client Insights. 
+- **Campaign Evolution.** 
+- **Success Drivers.** 
+- **Client Insights.**
 
 ## 3.1 Campaign Evolution.
 
-Contains
+Contains three components: **Essential KPI metrics**, **KPI Trends over campaign**, and **Previous Campaign Outcomes effect**.
+**Essential KPI metrics:**
+- `Campaign Reach` = `45,211` clients contacted.
+- `Subscribed CLients` = `5,289` successful term deposits.
+- `Conversion Rate` = `11.7%` campaign efficiency.
+There's also placed the main **Slicer** to quickly filter the most of the **Dashboard** by years.
+
+**KPI Trends over campaign.** Contains a chart that shows how campaign gradually evolved: while it started with an overwhelming speed, yet Conversion Rate was just 3.7%, showing wide audience reach with poor targeting. From year 2009 Conversion Rate was growing rapidly, keeping reach relatively low and demonstrating total change in efficiency.
+
+**Previous Campaign Outcomes effect**. During Analysis it was discovered clear relation between previous marketing campaign outcomes (`unknown` relates to clients who didn't participate) and Conversion Rate in 2008-2010 campaign. As was expected clients with successful history tend to accept new offers better, and clients with `failure` history aren't that interested again.
+
+In general, "Campaign Evolution" section of Dashboard looks like this:
+
+![Campaign Evolution](/Dashboard/01_Campaign_Evolution.png)
+
+
 
 
