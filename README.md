@@ -42,43 +42,21 @@ The analysis reveals:
 
 ## 1. Data cleaning Pipeline
 
-    1.1. Pandas (Python): full dates recovery
-    1.2. Power Query (Excel): data transform and cleaning
+    1.1. **Pandas (Python):** full dates recovery
+    1.2. **Power Query (Excel):** data transform and cleaning
 
 ## 2. Data Model
 
-    2.1. Power Pivot: relational model
-    2.2. DAX: essential calculations
+    2.1. **Power Pivot:** relational model
+    2.2. **DAX:** essential calculations
 
 ## 3. Data Analysis & Dashboard
 
-The **Bank Marketing Campaign Dashboard** was designed to provide both high-level KPIs and actionable insights for campaign optimization.  
+The **Bank Marketing Campaign Dashboard** provides both high-level KPIs and deep-dive insights into effectiveness.  
 
-### 3.1 KPI Section
-
-- **Total Customers Contacted** – overall campaign reach.  
-- **Total Subscriptions** – number of successful deposits.  
-- **Conversion Rate (%)** – effectiveness of the campaign.  
-
-These headline KPIs give a quick snapshot of campaign performance.
-
-### 3.2 Channel Effectiveness
-
-Analysis of how customers were contacted and the quality of those interactions:
-
-- **Contact Method** (cellular vs telephone): success rates by channel.  
-- **Previous Outcome** (unknown, success, failure): impact of prior campaigns.  
-- **Campaign Intensity** (`campaign` variable): number of contacts per customer and how persistence influences results.  
-- **Call Duration** (`duration` variable): relationship between length of last call and probability of subscription.
-- **Timing Insights** (`ContactDate (Month)` attribute): overall conversion trend across months, showing seasonal or strategic timing effects.
-
-### 3.3 Customer Insights
-
-Exploration of customer segments to identify groups most likely to subscribe:
-
-- **Job & Education Segments**: occupations and educational levels with higher response rates.  
-- **Marital Status**: differences between single, married, and divorced customers.  
-- **Financial Profile**: average yearly balance of customers, highlighting whether wealthier clients are more inclined to subscribe.  
+    3.1 Campaign Evolution. These headline KPIs give a quick snapshot of campaign performance.
+    3.2 Success Drivers. Analysis of Top 3 factors associated with high COnversion Rate.
+    3.3 Client Insights. Exploration of clients segments to identify groups most likely to subscribe.
 
 ## Business Recommendations
 
@@ -111,6 +89,7 @@ if Value.Is([pdays], type number) and [pdays] <> -1 then 1 else 0
     - `dim_education` 
     - `dim_contact`
     - `dim_poutcome`
+    - `dim_indicator`
 
 # 2. Data Model
 
@@ -128,36 +107,30 @@ Built Data Model, where `fact_bank` as a **Fact Table**, and **Dimension** Table
 
 ## 2.2. DAX: essential measures
 
-Three DAX Measures were added to simplify work with Pivot Tables:
+DAX Measures were added to simplify work with Pivot Tables. Essential measures:
 
 - `Total_Customers`:
 ```m
-Total_Customers = COUNTROWS(fact_bank)
-```
-- `Subscribed`:
-```m
-Subscribed = CALCULATE( COUNTROWS(fact_bank), fact_bank[y] = 1 )
-```
+Campaign_Reach = COUNTROWS(fact_bank)
 
-- `Conversion_Rate`:
-```m
-Conversion_Rate = DIVIDE( [Subscribed], [Total_Customers] )
+Subscribed_Customers = CALCULATE(
+    COUNTROWS(fact_bank), 
+    fact_bank[y] = 1
+)
+
+Conversion_Rate = DIVIDE([Subscribed_Customers], [Campaign_Reach])
 ```
 
-# 3. Data Analysis
 
-    3.1. Conditions of the Campaign (contact method, time etc)
-    3.2. Previous Experience with customers
-    3.3. Customers Analysis
-    3.4. Key Campaign Performance Metrics
 
-# 4. Dashboard
+# 3. Data Analysis & Dashboard
 
-    - 4.1 KPI
-    - 4.2 Channel Effectiveness
-    - 4.3 Customer Insights
-    - 4.4 Timing Insights
+    3.1 Campaign Evolution. 
+    3.2 Success Drivers. 
+    3.3 Client Insights. 
 
-## 4.1 KPI
+## 3.1 Campaign Evolution.
+
+Contains
 
 
